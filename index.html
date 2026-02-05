@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWOT Analysis - Louis Vuitton</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+            overflow-x: hidden;
+        }
+
+        body.light-mode {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            color: #eee;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .light-mode .theme-toggle {
+            background: #333;
+            color: #fff;
+        }
+
+        .dark-mode .theme-toggle {
+            background: #fff;
+            color: #333;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 40px;
+            position: relative;
+        }
+
+        .slide-content {
+            max-width: 1000px;
+            width: 100%;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            background: linear-gradient(45deg, #8B4513, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+            opacity: 0.8;
+        }
+
+        .presentation-image {
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            margin: 30px auto;
+            display: block;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .swot-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .swot-card {
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .light-mode .swot-card {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .dark-mode .swot-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .swot-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+        }
+
+        .swot-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid;
+        }
+
+        .strengths h3 { border-color: #2ecc71; color: #2ecc71; }
+        .weaknesses h3 { border-color: #e74c3c; color: #e74c3c; }
+        .opportunities h3 { border-color: #3498db; color: #3498db; }
+        .threats h3 { border-color: #f39c12; color: #f39c12; }
+
+        .swot-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .swot-card li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .swot-card li:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            opacity: 0.7;
+        }
+
+        .strengths li:before { color: #2ecc71; }
+        .weaknesses li:before { color: #e74c3c; }
+        .opportunities li:before { color: #3498db; }
+        .threats li:before { color: #f39c12; }
+
+        .full-analysis {
+            margin-top: 40px;
+        }
+
+        .analysis-item {
+            margin-bottom: 40px;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .light-mode .analysis-item {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .dark-mode .analysis-item {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .analysis-item h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        .analysis-item p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            font-size: 1.2rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .swot-container { grid-template-columns: 1fr; }
+            .slide { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+
+    <!-- Slide 1: Presentation Page -->
+    <div class="slide">
+        <div class="slide-content">
+            <h1>SWOT Analysis</h1>
+            <h2 style="color: #8B4513;">LOUIS VUITTON</h2>
+            <p class="subtitle">A Complete Strategic Analysis of the World's Most Iconic Luxury Brand</p>
+            <img src="image1_jpg.png" alt="Louis Vuitton Store" class="presentation-image">
+        </div>
+        <div class="slide-number">1/6</div>
+    </div>
+
+    <!-- Slide 2: SWOT Introduction -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>What is SWOT Analysis?</h2>
+            <p class="subtitle" style="text-align: left; max-width: 800px; margin: 0 auto;">
+                SWOT analysis is a strategic tool that evaluates a company's <strong>Strengths</strong>, 
+                <strong>Weaknesses</strong>, <strong>Opportunities</strong>, and <strong>Threats</strong>. 
+                It provides a comprehensive view of both internal and external factors affecting business performance.
+            </p>
+            <div class="swot-container" style="margin-top: 60px;">
+                <div class="swot-card strengths" style="grid-column: 1;">
+                    <h3>Strengths</h3>
+                    <p>Internal positive factors</p>
+                </div>
+                <div class="swot-card weaknesses" style="grid-column: 2;">
+                    <h3>Weaknesses</h3>
+                    <p>Internal negative factors</p>
+                </div>
+                <div class="swot-card opportunities" style="grid-column: 1;">
+                    <h3>Opportunities</h3>
+                    <p>External positive factors</p>
+                </div>
+                <div class="swot-card threats" style="grid-column: 2;">
+                    <h3>Threats</h3>
+                    <p>External negative factors</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">2/6</div>
+    </div>
+
+    <!-- Slide 3: Strengths & Weaknesses -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Strengths & Weaknesses</h2>
+            <p class="subtitle">Internal Factors of Louis Vuitton</p>
+            <div class="swot-container">
+                <div class="swot-card strengths">
+                    <h3>💪 Strengths</h3>
+                    <ul>
+                        <li>169-year heritage with exceptional global brand recognition</li>
+                        <li>Superior craftsmanship and renowned premium quality</li>
+                        <li>Prestigious brand image and luxury positioning</li>
+                        <li>Exclusive distribution network across 50+ countries</li>
+                        <li>Continuous innovation in design and materials</li>
+                        <li>Diversified product portfolio (leather goods, ready-to-wear, accessories)</li>
+                        <li>Strong financial backing from LVMH Group</li>
+                    </ul>
+                </div>
+                <div class="swot-card weaknesses">
+                    <h3>⚠️ Weaknesses</h3>
+                    <ul>
+                        <li>Very high prices limiting market accessibility</li>
+                        <li>Major counterfeiting problem affecting brand image</li>
+                        <li>Heavy dependence on Asian markets (China, Japan)</li>
+                        <li>Sometimes perceived as elitist and exclusive</li>
+                        <li>High artisanal production costs</li>
+                        <li>Difficulty attracting younger generations (Gen Z)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">3/6</div>
+    </div>
+
+    <!-- Slide 4: Opportunities & Threats -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Opportunities & Threats</h2>
+            <p class="subtitle">External Factors Impacting Louis Vuitton</p>
+            <div class="swot-container">
+                <div class="swot-card opportunities">
+                    <h3>🚀 Opportunities</h3>
+                    <ul>
+                        <li>Growth in emerging markets (India, Middle East)</li>
+                        <li>E-commerce and digital sales expansion</li>
+                        <li>Growing demand for sustainable and ethical luxury</li>
+                        <li>Collaborations with artists and influencers</li>
+                        <li>Personalization and bespoke services</li>
+                        <li>Development of new product categories (tech, lifestyle)</li>
+                        <li>Immersive customer experiences (metaverse, NFTs)</li>
+                    </ul>
+                </div>
+                <div class="swot-card threats">
+                    <h3>⚡ Threats</h3>
+                    <ul>
+                        <li>Intense competition from other luxury houses</li>
+                        <li>Global economic slowdown</li>
+                        <li>Geopolitical tensions (China-Western relations)</li>
+                        <li>Changing consumer preferences</li>
+                        <li>Pressure for sustainability and social responsibility</li>
+                        <li>Foreign exchange rate volatility</li>
+                        <li>Rise of accessible luxury brands (contemporary luxury)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">4/6</div>
+    </div>
+
+    <!-- Slide 5: In-depth Analysis -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Strategic Analysis</h2>
+            <div class="full-analysis">
+                <div class="analysis-item">
+                    <h3 style="color: #2ecc71;">✓ Key Strengths to Leverage</h3>
+                    <p>
+                        Louis Vuitton must capitalize on its exceptional heritage and unique craftsmanship 
+                        to differentiate itself in an increasingly competitive market. Digital expansion 
+                        and creative collaborations represent major growth levers, particularly among 
+                        wealthy younger consumers seeking authentic luxury experiences.
+                    </p>
+                </div>
+                <div class="analysis-item">
+                    <h3 style="color: #e74c3c;">✗ Challenges to Address</h3>
+                    <p>
+                        The brand must urgently combat counterfeiting that dilutes its exclusivity 
+                        and modernize its image to attract Generation Z, while maintaining its 
+                        ultra-premium positioning. Dependence on the Asian market also requires 
+                        geographic diversification to mitigate risks.
+                    </p>
+                </div>
+                <div class="analysis-item">
+                    <h3 style="color: #3498db;">→ Strategic Recommendations</h3>
+                    <p>
+                        Invest heavily in both digital and physical customer experiences, develop 
+                        strong sustainability initiatives, and create limited editions and collaborations 
+                        to maintain brand desirability. Strengthen presence in emerging markets while 
+                        innovating in personalized services and digital storytelling.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number">5/6</div>
+    </div>
+
+    <!-- Slide 6: Conclusion -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Conclusion</h2>
+            <p class="subtitle">
+                Louis Vuitton remains an emblematic brand in global luxury thanks to its historical 
+                strengths and unique positioning. By capitalizing on digital and sustainable opportunities 
+                while addressing its weaknesses, the brand is well-positioned to continue dominating 
+                the luxury sector for decades to come.
+            </p>
+            <img src="image2_jpg.png" alt="Louis Vuitton Logo" class="presentation-image">
+            <p style="text-align: center; margin-top: 40px; font-size: 1.3rem; font-weight: bold; opacity: 0.8;">
+                Thank You for Your Attention
+            </p>
+        </div>
+        <div class="slide-number">6/6</div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const button = document.querySelector('.theme-toggle');
+            
+            if (body.classList.contains('light-mode')) {
+                body.classList.remove('light-mode');
+                body.classList.add('dark-mode');
+                button.textContent = '☀️ Light Mode';
+            } else {
+                body.classList.remove('dark-mode');
+                body.classList.add('light-mode');
+                button.textContent = '🌙 Dark Mode';
+            }
+        }
+
+        // Smooth scroll navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+                e.preventDefault();
+                window.scrollBy({ top: window.innerHeight, behavior: 'smooth' });
+            } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                e.preventDefault();
+                window.scrollBy({ top: -window.innerHeight, behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+</html>
